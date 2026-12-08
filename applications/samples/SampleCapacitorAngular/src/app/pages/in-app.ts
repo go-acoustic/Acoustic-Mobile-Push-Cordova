@@ -55,25 +55,25 @@ const LOREM =
                 <ion-buttons slot="start"><ion-back-button defaultHref="/" text="Sample" /></ion-buttons>
                 <ion-title>In App</ion-title>
                 <ion-buttons slot="end">
-                    <ion-button (click)="sync()"><ion-icon slot="icon-only" name="refresh-outline" /></ion-button>
+                    <ion-button id="campaign_inapp_sync" aria-label="Refresh in-app" (click)="sync()"><ion-icon slot="icon-only" name="refresh-outline" /></ion-button>
                 </ion-buttons>
             </ion-toolbar>
         </ion-header>
         <ion-content>
             <ion-list>
                 <ion-list-header>Execute InApp Actions</ion-list-header>
-                <ion-item button (click)="execute(['topBanner'])"><ion-label>Top Banner Template</ion-label></ion-item>
-                <ion-item button (click)="execute(['bottomBanner'])"><ion-label>Bottom Banner Template</ion-label></ion-item>
-                <ion-item button (click)="execute(['image'])"><ion-label>Image Template</ion-label></ion-item>
-                <ion-item button (click)="execute(['video'])"><ion-label>Video Template</ion-label></ion-item>
-                <ion-item button (click)="execute(['all'])"><ion-label>Next Queued InApp</ion-label></ion-item>
+                <ion-item id="campaign_inapp_execute_top_banner" button (click)="execute(['topBanner'])"><ion-label>Top Banner Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_execute_bottom_banner" button (click)="execute(['bottomBanner'])"><ion-label>Bottom Banner Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_execute_image" button (click)="execute(['image'])"><ion-label>Image Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_execute_video" button (click)="execute(['video'])"><ion-label>Video Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_execute_next" button (click)="execute(['all'])"><ion-label>Next Queued InApp</ion-label></ion-item>
             </ion-list>
             <ion-list>
                 <ion-list-header>Add Canned InApp</ion-list-header>
-                <ion-item button (click)="addBanner('topBanner', 'top')"><ion-label>Top Banner Template</ion-label></ion-item>
-                <ion-item button (click)="addBanner('bottomBanner')"><ion-label>Bottom Banner Template</ion-label></ion-item>
-                <ion-item button (click)="addMedia('image')"><ion-label>Image Template</ion-label></ion-item>
-                <ion-item button (click)="addMedia('video')"><ion-label>Video Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_add_top_banner" button (click)="addBanner('topBanner', 'top')"><ion-label>Top Banner Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_add_bottom_banner" button (click)="addBanner('bottomBanner')"><ion-label>Bottom Banner Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_add_image" button (click)="addMedia('image')"><ion-label>Image Template</ion-label></ion-item>
+                <ion-item id="campaign_inapp_add_video" button (click)="addMedia('video')"><ion-label>Video Template</ion-label></ion-item>
             </ion-list>
         </ion-content>
     `,
