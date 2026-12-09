@@ -16,10 +16,11 @@
 #import <AcousticMobilePush/AcousticMobilePush.h>
 #endif
 
+#import <Cordova/CDVPlugin.h>
 #import "AddToWalletClient.h"
 
 NS_ASSUME_NONNULL_BEGIN
-@interface AddToWalletPlugin : NSObject <PKAddPassesViewControllerDelegate, MCEActionProtocol>
+@interface AddToWalletPlugin : CDVPlugin <PKAddPassesViewControllerDelegate, MCEActionProtocol>
 @property AddToWalletClient * client;
 @property(class, nonatomic, readonly) AddToWalletPlugin * sharedInstance NS_SWIFT_NAME(shared);
 +(void)registerPlugin;

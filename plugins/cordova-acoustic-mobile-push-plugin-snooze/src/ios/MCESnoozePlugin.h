@@ -12,7 +12,7 @@
 #import <AcousticMobilePush/AcousticMobilePush.h>
 #import <Cordova/CDVPlugin.h>
 
-@interface SnoozeActionPlugin : NSObject <MCEActionProtocol>
+@interface SnoozeActionPlugin : CDVPlugin <MCEActionProtocol>
 @property(class, nonatomic, readonly) SnoozeActionPlugin * sharedInstance NS_SWIFT_NAME(shared);
 -(void)performAction:(NSDictionary*)action payload:(NSDictionary*)payload;
 +(void)registerPlugin;

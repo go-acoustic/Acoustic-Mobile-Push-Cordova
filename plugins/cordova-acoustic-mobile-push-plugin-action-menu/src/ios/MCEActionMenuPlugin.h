@@ -12,7 +12,7 @@
 #import <AcousticMobilePush/AcousticMobilePush.h>
 #import <Cordova/CDVPlugin.h>
 
-@interface ActionMenuPlugin : NSObject <MCEActionProtocol>
+@interface ActionMenuPlugin : CDVPlugin <MCEActionProtocol>
 @property(class, nonatomic, readonly) ActionMenuPlugin * sharedInstance NS_SWIFT_NAME(shared);
 -(void)showActionsMenu:(NSDictionary*)action withPayload:(NSDictionary*)userInfo;
 +(void)registerPlugin;

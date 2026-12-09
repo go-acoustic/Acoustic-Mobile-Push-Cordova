@@ -54,6 +54,11 @@
     }];
 }
 
+- (void)pluginInitialize
+{
+    [[self class] registerPlugin];
+}
+
 +(void)registerPlugin
 {
     MCEActionRegistry * registry = [MCEActionRegistry sharedInstance];
