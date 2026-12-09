@@ -31,6 +31,11 @@
     [window.rootViewController presentViewController:viewController animated:TRUE completion:nil];
 }
 
+- (void)pluginInitialize
+{
+    [[self class] registerPlugin];
+}
+
 +(void)registerPlugin
 {
     MCEActionRegistry * registry = [MCEActionRegistry sharedInstance];
