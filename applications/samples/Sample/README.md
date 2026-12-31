@@ -14,6 +14,7 @@ This project will use beta version of the libraries.
 ```shell npm
 npm install
 ```
+2. The geofence map needs a Google Maps JavaScript API key: replace `YOUR_GOOGLE_MAPS_API_KEY` in `www/index.html` with your own key. Do not commit it.
 
 ## Update CampaignConfig.json
 
