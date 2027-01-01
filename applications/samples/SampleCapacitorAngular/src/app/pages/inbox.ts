@@ -50,7 +50,7 @@ import { inboxPreview, inboxSubject } from '../acoustic/inbox-template';
                 <ion-buttons slot="start"><ion-back-button defaultHref="/" text="Sample" /></ion-buttons>
                 <ion-title>Inbox</ion-title>
                 <ion-buttons slot="end">
-                    <ion-button (click)="refresh()"><ion-icon slot="icon-only" name="refresh-outline" /></ion-button>
+                    <ion-button id="campaign_inbox_sync" aria-label="Refresh inbox" (click)="refresh()"><ion-icon slot="icon-only" name="refresh-outline" /></ion-button>
                 </ion-buttons>
             </ion-toolbar>
         </ion-header>
@@ -60,7 +60,7 @@ import { inboxPreview, inboxSubject } from '../acoustic/inbox-template';
             }
             <ion-list>
                 @for (message of messages(); track message.inboxMessageId) {
-                    <ion-item button detail (click)="open(message)">
+                    <ion-item [id]="'campaign_inbox_item_' + message.inboxMessageId" button detail (click)="open(message)">
                         <ion-label>
                             <h2 [style.font-weight]="message.isRead ? 'normal' : 'bold'">{{ subject(message) }}</h2>
                             <p>{{ preview(message) }}</p>

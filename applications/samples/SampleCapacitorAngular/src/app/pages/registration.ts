@@ -54,19 +54,19 @@ import { Registration } from '../acoustic/acoustic-campaign';
                 <ion-list-header>Credentials</ion-list-header>
                 <ion-item>
                     <ion-label>User Id</ion-label>
-                    <ion-note slot="end">{{ userId() }}</ion-note>
+                    <ion-note id="campaign_registration_user_id" slot="end">{{ userId() }}</ion-note>
                 </ion-item>
                 <ion-item>
                     <ion-label>Channel Id</ion-label>
-                    <ion-note slot="end">{{ channelId() }}</ion-note>
+                    <ion-note id="campaign_registration_channel_id" slot="end">{{ channelId() }}</ion-note>
                 </ion-item>
                 <ion-item>
                     <ion-label>App Key</ion-label>
-                    <ion-note slot="end">{{ appKey() }}</ion-note>
+                    <ion-note id="campaign_registration_app_key" slot="end">{{ appKey() }}</ion-note>
                 </ion-item>
             </ion-list>
             <div class="ion-padding">
-                <ion-button expand="block" (click)="register()">{{ status() }}</ion-button>
+                <ion-button id="campaign_registration_status" expand="block" (click)="register()">{{ status() }}</ion-button>
                 @if (placeholderKey()) {
                     <p>
                         <ion-note color="danger">

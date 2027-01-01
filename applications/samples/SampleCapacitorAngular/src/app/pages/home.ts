@@ -38,18 +38,18 @@ import { AcousticService } from '../acoustic/acoustic.service';
                 <div>Native SDK Version: {{ sdkVersion() }}</div>
             </div>
             <ion-list>
-                <ion-item button detail (click)="open('/registration')"><ion-label>Registration Details</ion-label></ion-item>
+                <ion-item id="campaign_nav_registration" button detail (click)="open('/registration')"><ion-label>Registration Details</ion-label></ion-item>
                 @if (acoustic.has('MCEInboxPlugin')) {
-                    <ion-item button detail (click)="open('/inbox')"><ion-label>Inbox</ion-label></ion-item>
+                    <ion-item id="campaign_nav_inbox" button detail (click)="open('/inbox')"><ion-label>Inbox</ion-label></ion-item>
                 }
                 @if (acoustic.has('MCEInAppPlugin')) {
-                    <ion-item button detail (click)="open('/in-app')"><ion-label>In App</ion-label></ion-item>
+                    <ion-item id="campaign_nav_inapp" button detail (click)="open('/in-app')"><ion-label>In App</ion-label></ion-item>
                 }
-                <ion-item button detail (click)="open('/custom-actions')"><ion-label>Custom Actions</ion-label></ion-item>
-                <ion-item button detail (click)="open('/events')"><ion-label>Send Test Events</ion-label></ion-item>
-                <ion-item button detail (click)="open('/attributes')"><ion-label>Send User Attributes</ion-label></ion-item>
+                <ion-item id="campaign_nav_custom_actions" button detail (click)="open('/custom-actions')"><ion-label>Custom Actions</ion-label></ion-item>
+                <ion-item id="campaign_nav_events" button detail (click)="open('/events')"><ion-label>Send Test Events</ion-label></ion-item>
+                <ion-item id="campaign_nav_attributes" button detail (click)="open('/attributes')"><ion-label>Send User Attributes</ion-label></ion-item>
                 @if (acoustic.has('MCEGeofencePlugin') && acoustic.has('MCELocationPlugin')) {
-                    <ion-item button detail (click)="open('/geofences')"><ion-label>View Geofences</ion-label></ion-item>
+                    <ion-item id="campaign_nav_geofences" button detail (click)="open('/geofences')"><ion-label>View Geofences</ion-label></ion-item>
                 }
             </ion-list>
         </ion-content>

@@ -1,6 +1,6 @@
 {
   "Please note": "<true/false>, for native SDK build.  True for release build, false for beta build",
-  "useRelease": false,
+  "useRelease": true,
   "iOS Version": "<x.xx.xxx>, native iOS SDK version. Pinned to the validated version; empty value will retrieve the latest version.",
   "iOSVersion": "3.10.12",
   "Android Version": "<x.xx.xxx>, native Android SDK version. Pinned to the validated version; empty value will retrieve the latest version.",
@@ -18,7 +18,7 @@
 
   "plugins": {
     "Please note": "<true/false>, for cordova build.  True for release build, false for beta build",
-    "useRelease": false,
+    "useRelease": true,
 
     "Required Mobile-Push plugins": "<true/false>, enable or disable plugin",
     "cordova-acoustic-mobile-push": true,

@@ -53,6 +53,7 @@ type Operation = 'update' | 'delete';
         </ion-header>
         <ion-content class="ion-padding">
             <ion-input
+                id="campaign_attr_name"
                 label="Key Name"
                 labelPlacement="stacked"
                 fill="outline"
@@ -63,16 +64,17 @@ type Operation = 'update' | 'delete';
                 <p><b>Value</b></p>
                 <ion-segment [value]="valueType()" (ionChange)="valueType.set($any($event).detail.value)">
                     @for (t of types; track t) {
-                        <ion-segment-button [value]="t"><ion-label>{{ t[0].toUpperCase() + t.slice(1) }}</ion-label></ion-segment-button>
+                        <ion-segment-button [id]="'campaign_attr_type_' + t" [value]="t"><ion-label>{{ t[0].toUpperCase() + t.slice(1) }}</ion-label></ion-segment-button>
                     }
                 </ion-segment>
                 @if (valueType() === 'bool') {
                     <ion-segment class="ion-margin-top" [value]="boolValue()" (ionChange)="boolValue.set($any($event).detail.value)">
-                        <ion-segment-button value="true"><ion-label>True</ion-label></ion-segment-button>
-                        <ion-segment-button value="false"><ion-label>False</ion-label></ion-segment-button>
+                        <ion-segment-button id="campaign_attr_value_boolean_true" value="true"><ion-label>True</ion-label></ion-segment-button>
+                        <ion-segment-button id="campaign_attr_value_boolean_false" value="false"><ion-label>False</ion-label></ion-segment-button>
                     </ion-segment>
                 } @else {
                     <ion-input
+                        id="campaign_attr_value"
                         class="ion-margin-top"
                         fill="outline"
                         [type]="valueType() === 'date' ? 'date' : valueType() === 'number' ? 'number' : 'text'"
@@ -83,14 +85,14 @@ type Operation = 'update' | 'delete';
             }
             <p><b>Operation</b></p>
             <ion-segment [value]="operation()" (ionChange)="operation.set($any($event).detail.value)">
-                <ion-segment-button value="update"><ion-label>Update</ion-label></ion-segment-button>
-                <ion-segment-button value="delete"><ion-label>Delete</ion-label></ion-segment-button>
+                <ion-segment-button id="campaign_attr_operation_update" value="update"><ion-label>Update</ion-label></ion-segment-button>
+                <ion-segment-button id="campaign_attr_operation_delete" value="delete"><ion-label>Delete</ion-label></ion-segment-button>
             </ion-segment>
-            <ion-button expand="block" class="ion-margin-top status-flash" [color]="color()" (click)="send()">
+            <ion-button id="campaign_attr_submit" expand="block" class="ion-margin-top status-flash" [color]="color()" (click)="send()">
                 Add to Queue
             </ion-button>
             <p><b>Status</b></p>
-            <ion-text [color]="statusColor()">{{ status() }}</ion-text>
+            <ion-text id="campaign_attr_status" [color]="statusColor()">{{ status() }}</ion-text>
         </ion-content>
     `,
 })

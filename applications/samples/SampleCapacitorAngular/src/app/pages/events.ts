@@ -9,12 +9,12 @@
  */
 
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonText, IonTitle, IonToolbar } from '@ionic/angular/standalone';
 import { AcousticService } from '../acoustic/acoustic.service';
 
 @Component({
     selector: 'app-events',
-    imports: [IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar],
+    imports: [IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonText, IonTitle, IonToolbar],
     template: `
         <ion-header>
             <ion-toolbar>
@@ -24,28 +24,37 @@ import { AcousticService } from '../acoustic/acoustic.service';
         </ion-header>
         <ion-content class="ion-padding">
             <p><b>Events</b></p>
-            <ion-button expand="block" class="status-flash" [color]="color()" (click)="send()">
+            <ion-button id="campaign_event_send" expand="block" class="status-flash" [color]="color()" (click)="send()">
                 Queue Notification Click Event
             </ion-button>
             <p>Click to send a test event, you should see the send status to the right of the click event.</p>
+            <ion-text id="campaign_event_status" [color]="statusColor()">{{ status() }}</ion-text>
         </ion-content>
     `,
 })
 export class EventsPage implements OnInit {
     private readonly acoustic = inject(AcousticService);
     protected readonly color = signal('primary');
+    // The status the e2e tests read (campaign_event_status), as the other samples show one
+    protected readonly status = signal('');
+    // Number of the last queued event: the status text carries it, so two sends never show the same text
+    private queuedEvents = 0;
+    protected readonly statusColor = signal('medium');
 
     async ngOnInit() {
         if (!(await this.acoustic.ready)) {
             return;
         }
         await this.acoustic.api.setEventQueueCallbacks(
-            this.acoustic.inZone(() => this.blink('success')),
-            this.acoustic.inZone(() => this.blink('danger'))
+            this.acoustic.inZone(() => this.blink('success', `Event sent #${this.queuedEvents}`)),
+            this.acoustic.inZone(() => this.blink('danger', `Event send failed #${this.queuedEvents}`))
         );
     }
 
     protected send() {
+        this.queuedEvents++;
+        this.status.set(`Event queued #${this.queuedEvents}`);
+        this.statusColor.set('medium');
         this.acoustic.api.queueAddEvent({
             type: 'simpleNotification',
             name: 'appOpened',
@@ -54,7 +63,9 @@ export class EventsPage implements OnInit {
         });
     }
 
-    private blink(color: string) {
+    private blink(color: string, status: string) {
+        this.status.set(status);
+        this.statusColor.set(color);
         this.color.set(color);
         setTimeout(() => this.color.set('primary'), 1000);
     }
